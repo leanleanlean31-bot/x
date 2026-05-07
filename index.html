@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pekorianos Brasileiros</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,Arial,sans-serif;}
+
+body{
+  min-height:100vh;
+  background:#07080a;
+  color:#fff;
+  font-weight:800;
+  animation:fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:scale(0.98);}
+  to{opacity:1;transform:scale(1);}
+}
+
+/* =========================
+   🌌 FUNDO BR ANIMADO
+========================= */
+.bg{
+  position:fixed;
+  inset:0;
+  background:#07080a;
+  overflow:hidden;
+  z-index:-3;
+}
+
+.blob{
+  position:absolute;
+  width:420px;
+  height:420px;
+  border-radius:50%;
+  filter:blur(70px);
+  opacity:0;
+  animation:floatMove 10s ease-in-out infinite, fadeBlob 6s ease-in-out infinite;
+}
+
+/* posições */
+.b1{top:10%;left:15%;animation-delay:0s;}
+.b2{top:55%;left:65%;animation-delay:2s;}
+.b3{top:75%;left:30%;animation-delay:4s;}
+
+/* movimento */
+@keyframes floatMove{
+  0%{transform:translate(0,0) scale(1);}
+  50%{transform:translate(40px,-30px) scale(1.1);}
+  100%{transform:translate(0,0) scale(1);}
+}
+
+/* fade das manchas */
+@keyframes fadeBlob{
+  0%,100%{opacity:0;}
+  50%{opacity:1;}
+}
+
+/* 🇧🇷 BANDEIRA DENTRO DAS MANCHAS */
+.blob::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  background:
+    radial-gradient(circle at center, rgba(0,255,0,0.25) 0%, transparent 60%),
+    radial-gradient(circle at 60% 50%, rgba(255,255,0,0.28) 0%, transparent 55%),
+    radial-gradient(circle at 40% 50%, rgba(0,100,255,0.28) 0%, transparent 65%);
+  mix-blend-mode:screen;
+  animation:flagFade 6s ease-in-out infinite;
+}
+
+@keyframes flagFade{
+  0%,100%{opacity:0;}
+  50%{opacity:1;}
+}
+
+/* =========================
+   HEADER
+========================= */
+header{
+  text-align:center;
+  padding:30px 10px 10px;
+}
+
+header h1{font-size:28px;font-weight:900;}
+
+.discord{
+  display:inline-block;
+  margin-top:8px;
+  font-size:12px;
+  color:#4da3ff;
+  text-decoration:none;
+  transition:0.2s ease;
+}
+
+.discord:hover{
+  transform:scale(1.08);
+  color:#2f7fd6;
+  text-shadow:0 0 10px rgba(77,163,255,0.4);
+}
+
+/* =========================
+   BOTÃO +
+========================= */
+.plus-btn{
+  position:fixed;
+  bottom:25px;
+  left:50%;
+  transform:translateX(-50%);
+  width:78px;
+  height:78px;
+  border-radius:50%;
+  background:#0f1115;
+  border:3px solid #4da3ff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  transition:0.2s ease;
+}
+
+.plus-btn span{
+  font-size:44px;
+  color:#4da3ff;
+}
+
+.plus-btn:hover{
+  transform:translateX(-50%) scale(1.12);
+  background:#0a0b0e;
+  box-shadow:0 0 25px rgba(77,163,255,0.35);
+}
+
+/* =========================
+   MODAL
+========================= */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.85);
+  display:none;
+  align-items:center;
+  justify-content:center;
+}
+
+.modal-content{
+  width:92%;
+  max-width:540px;
+  background:#101217;
+  border:1px solid rgba(77,163,255,0.4);
+  padding:22px;
+  border-radius:24px;
+}
+
+input,textarea{
+  width:100%;
+  margin:10px 0;
+  padding:12px;
+  background:#0b0c10;
+  border:1px solid rgba(255,255,255,0.08);
+  color:#fff;
+  border-radius:14px;
+  font-weight:800;
+}
+
+.file-label{
+  display:block;
+  padding:14px;
+  margin:10px 0;
+  border:1px dashed #4da3ff;
+  border-radius:14px;
+  text-align:center;
+  color:#4da3ff;
+  cursor:pointer;
+  transition:0.2s;
+}
+
+.file-label:hover{
+  transform:scale(1.03);
+  background:rgba(77,163,255,0.08);
+  border-color:#2f7fd6;
+  color:#2f7fd6;
+}
+
+input[type=file]{display:none;}
+
+.btn-create{
+  width:100%;
+  padding:14px;
+  margin-top:10px;
+  background:#15161a;
+  border-radius:14px;
+  border:1px solid #2a2b30;
+  color:#666;
+  font-weight:900;
+}
+
+.btn-create.active{
+  background:#4da3ff;
+  color:#000;
+}
+
+/* =========================
+   FEED
+========================= */
+.feed{
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.trade{
+  display:flex;
+  gap:14px;
+  padding:16px;
+  border-radius:18px;
+  border:2px solid #4da3ff;
+  background:rgba(18,20,26,0.95);
+}
+
+/* imagem */
+.trade img{
+  width:85px;
+  height:85px;
+  object-fit:contain;
+  background:#0b0c10;
+  border-radius:14px;
+  cursor:pointer;
+}
+
+.images{display:flex;align-items:center;gap:6px;}
+
+.arrow{font-size:26px;color:#4da3ff;}
+
+.info{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  word-break:break-word;
+}
+
+.sep{
+  height:1px;
+  background:rgba(77,163,255,0.25);
+  margin:6px 0;
+}
+
+/* =========================
+   PREVIEW
+========================= */
+.preview{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.9);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:999;
+}
+
+.preview img{
+  max-width:80%;
+  max-height:80%;
+  border-radius:18px;
+  border:2px solid #4da3ff;
+}
+
+/* =========================
+   ZOOM
+========================= */
+.zoom-box{
+  position:fixed;
+  width:180px;
+  height:180px;
+  border:2px solid #4da3ff;
+  border-radius:12px;
+  overflow:hidden;
+  display:none;
+  pointer-events:none;
+  z-index:1000;
+}
+
+.zoom-box img{
+  position:absolute;
+  width:400px;
+  height:400px;
+  object-fit:cover;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+</div>
+
+<header>
+  <h1>Pekorianos Brasileiros</h1>
+  <a class="discord" href="https://discord.gg/cSa6wVKh" target="_blank">discord.gg/cSa6wVKh</a>
+</header>
+
+<div class="feed" id="feed"></div>
+
+<div class="plus-btn" onclick="openModal()"><span>+</span></div>
+
+<div class="modal" id="modal">
+  <div class="modal-content">
+
+    <input id="title" maxlength="35" placeholder="Título (3-35)" />
+    <input id="nick" placeholder="Nick (@ letras números)" />
+
+    <textarea id="bio" maxlength="500" placeholder="Biografia (até 500)"></textarea>
+
+    <label class="file-label">
+      Item que vai dar
+      <input id="giveImg" type="file" accept="image/*" />
+    </label>
+
+    <label class="file-label">
+      Item que quer receber
+      <input id="wantImg" type="file" accept="image/*" />
+    </label>
+
+    <textarea id="text" maxlength="500" placeholder="Descrição (até 500)"></textarea>
+
+    <button id="createBtn" class="btn-create" disabled>Criar Trade</button>
+
+  </div>
+</div>
+
+<div class="preview" id="preview">
+  <img id="previewImg">
+</div>
+
+<div class="zoom-box" id="zoomBox">
+  <img id="zoomImg">
+</div>
+
+<script>
+const modal=document.getElementById('modal');
+const btn=document.getElementById('createBtn');
+const title=document.getElementById('title');
+const nick=document.getElementById('nick');
+
+const preview=document.getElementById('preview');
+const previewImg=document.getElementById('previewImg');
+
+const zoomBox=document.getElementById('zoomBox');
+const zoomImg=document.getElementById('zoomImg');
+
+let holding=false;
+
+function openModal(){modal.style.display='flex';}
+modal.onclick=e=>{if(e.target===modal)modal.style.display='none';}
+
+title.addEventListener('input',()=>{
+  if(title.value.length>35) title.value=title.value.slice(0,35);
+  validate();
+});
+
+nick.addEventListener('input',()=>{
+  nick.value = nick.value.replace(/[^@A-Za-z0-9]/g,'');
+  validate();
+});
+
+function validate(){
+  const t=title.value;
+  const n=nick.value;
+  const b=bio.value;
+  const tx=text.value;
+
+  const ok=/^[@A-Za-z0-9]+$/.test(n);
+
+  btn.disabled = !(
+    t.length>=3 &&
+    n.length>=3 &&
+    n.length<=20 &&
+    ok &&
+    b.length<=500 &&
+    tx.length>=3 &&
+    tx.length<=500 &&
+    giveImg.files.length==1 &&
+    wantImg.files.length==1
+  );
+
+  btn.classList.toggle('active',!btn.disabled);
+}
+
+['title','bio','text'].forEach(id=>{
+  document.getElementById(id).addEventListener('input',validate);
+});
+
+['giveImg','wantImg'].forEach(id=>{
+  document.getElementById(id).addEventListener('change',validate);
+});
+
+btn.onclick=()=>{
+  if(btn.disabled) return;
+
+  const div=document.createElement('div');
+  div.className='trade';
+
+  const g=URL.createObjectURL(giveImg.files[0]);
+  const w=URL.createObjectURL(wantImg.files[0]);
+
+  div.innerHTML=`
+    <div class="images">
+      <img class="zoomable" src="${g}">
+      <div class="arrow">➜</div>
+      <img class="zoomable" src="${w}">
+    </div>
+
+    <div class="info">
+      <b>${title.value}</b>
+
+      <div class="sep"></div>
+      <span>Nick: ${nick.value}</span>
+
+      <div class="sep"></div>
+      <span>${bio.value}</span>
+
+      <div class="sep"></div>
+      <span>${text.value}</span>
+    </div>
+  `;
+
+  feed.prepend(div);
+  modal.style.display='none';
+};
+
+/* preview */
+document.addEventListener('click',e=>{
+  if(e.target.classList.contains('zoomable')){
+    preview.style.display='flex';
+    previewImg.src=e.target.src;
+  }else if(e.target===preview){
+    preview.style.display='none';
+  }
+});
+
+/* zoom */
+document.addEventListener('mousedown',e=>{
+  if(e.target.classList.contains('zoomable')){
+    holding=true;
+    zoomBox.style.display='block';
+    zoomImg.src=e.target.src;
+  }
+});
+
+document.addEventListener('mouseup',()=>{
+  holding=false;
+  zoomBox.style.display='none';
+});
+
+document.addEventListener('mousemove',e=>{
+  if(!holding) return;
+
+  zoomBox.style.left=(e.pageX+15)+'px';
+  zoomBox.style.top=(e.pageY+15)+'px';
+
+  zoomImg.style.left=-(e.offsetX*2)+'px';
+  zoomImg.style.top=-(e.offsetY*2)+'px';
+});
+</script>
+
+</body>
+</html>
